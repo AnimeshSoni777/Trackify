@@ -1,0 +1,337 @@
+/* =========================================
+    MODERN DARK UI THEME: CUSTOM PALETTE
+    =========================================
+    Based on Image Analysis: Dark Slate Backgrounds, Vibrant Accents.
+*/
+:root {
+    /* Base Colors (Dark Slate Blues) */
+    --color-bg-deep: #1F2937;       /* Body Background */
+    --color-bg-surface: #2C3540;    /* Card/Nav/Surface Background */
+    --color-text-primary: #ECEFF1;  /* Primary Text (Off-White) / / NOTE: Changed from b7b7bd to ECEFF1 for better contrast */
+    --color-text-muted: #9CA3AF;    /* Secondary Text/Labels */
+    --color-border-soft: #4B5563;   /* Soft Border/Divider - THIS IS THE TARGET COLOR */
+    --color-accent-warning: #FFD700;   /* Gold/Yellow (Edit Button) */
+
+
+    /* Accent Colors (Based on Analysis) */
+    --color-accent-primary: #4C76FF;   /* Primary Blue (CTA, Transactions) */
+    --color-accent-secondary: #00C0A4; /* Teal (Secondary Highlight) */
+    --color-accent-success: #34D399;   /* Green/Income */
+    --color-accent-danger: #ff533c;    /* Orange/Expense/Error */
+
+    /* Interaction */
+    --shadow-lift: 0 4px 10px rgba(0, 0, 0, 0.4);
+    --animation-speed: 0.25s;
+}
+
+/* ========================================= */
+/* GLOBAL BASE STYLES AND TYPOGRAPHY */
+/* ========================================= */
+body {
+    background-color: var(--color-bg-deep) !important;
+    color: var(--color-text-primary) !important;
+    font-family: 'Inter', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.6;
+    transition: background-color var(--animation-speed) ease;
+}
+
+
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--color-text-primary) !important;
+    font-weight: 600;
+}
+
+/* Links, Muted Text, and Breadcrumbs */
+a {
+    color: var(--color-accent-primary) !important;
+    text-decoration: none;
+    transition: color var(--animation-speed) ease;
+}
+a:hover {
+    color: #8A9DFD !important;
+    text-decoration: underline;
+}
+.text-muted, .small {
+    color: var(--color-text-muted) !important;
+}
+.breadcrumb-item a {
+    color: var(--color-text-muted) !important;
+}
+.breadcrumb-item.active {
+    color: var(--color-text-primary) !important;
+}
+
+/* ========================================= */
+/* LAYOUT AND CARD STRUCTURE */
+/* ========================================= */
+
+/* Sidebar, Navbar, and General Card Surface */
+.sb-topnav, .sb-sidenav-dark, .card {
+    background-color: var(--color-bg-surface) !important;
+    border: 1px solid var(--color-border-soft) !important;
+    border-radius: 8px !important;
+    box-shadow: var(--shadow-lift) !important;
+}
+
+/* Card Header/Footer Consistency */
+.card-header h4{
+    /background-color: var(--color-bg-deep) !important; ! Darker header for better separation !/
+    /border-bottom: 1px var(--color-border-soft) !important;/
+    /border-radius: 10px;/
+    color: var(--color-text-primary) !important;
+    font-weight: 600;
+    padding: 1rem 1.5rem;
+}
+.card-footer {
+    border-top: 1px solid var(--color-border-soft) !important;
+}
+
+/* --- SIDEBAR SPECIFIC STYLES --- */
+.sb-sidenav-dark .nav-link {
+    color: var(--color-text-primary) !important;
+    border-left: 3px solid transparent;
+}
+.sb-sidenav-dark .nav-link:hover {
+    background-color: #384252 !important;
+}
+.sb-sidenav-dark .nav-link.active {
+    background-color: #384252 !important;
+    border-left-color: var(--color-accent-primary) !important;
+}
+
+/* ========================================= */
+/* BUTTONS & FORMS (ELEGANCE ENHANCED) */
+/* ========================================= */
+
+/* Table Header (fixes high contrast background) */
+.datatable-table thead th {
+    background-color: var(--color-bg-deep) !important; /* Deepest navy for header row */
+    border-bottom: 1px solid var(--color-border-soft) !important;
+    color: var(--color-text-primary);
+    font-weight: 600;
+}
+
+/* >>>>>> FIX APPLIED HERE: SOFTENING TABLE BORDERS <<<<<< */
+.table, .datatable-table {
+    --bs-table-border-color: var(--color-border-soft); /* Ensures datatables/table utility uses soft color */
+}
+.table-bordered > :not(caption) > * > * {
+    /* Target for harsh borders in Bootstrap */
+    border-color: var(--color-border-soft) !important;
+    border-radius: 0 !important; /* Ensure internal borders are sharp lines */
+}
+.datatable-wrapper .datatable-container {
+    /* Ensure the outer container respects the border color for search/filter boxes */
+    border-color: var(--color-border-soft) !important;
+    border-radius: 8px; /* Maintain rounded corners on the wrapper */
+}
+/* >>>>>> END FIX <<<<<< */
+
+
+/* Filter/Search Inputs */
+.datatable-search input, .datatable-selector {
+    background-color: var(--color-bg-deep) !important;
+    border: 1px solid var(--color-border-soft) !important;
+    color: var(--color-text-primary) !important;
+    border-radius: 6px; /* Adjusted to 6px for uniformity with form controls */
+}
+
+
+/* Primary Button (Blue Accent) and Highlighting Classes */
+.btn-primary, .bg-primary {
+    /* Base Style: Clear, solid fill */
+    background-color: var(--color-accent-primary) !important;
+    border-color: var(--color-accent-primary) !important;
+    color: #FFFFFF !important; /* Ensure high contrast white text */
+    font-weight: 600 !important;
+    border-radius: 8px !important;
+    padding: 0.5rem 1.2rem !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    transition: all var(--animation-speed) cubic-bezier(0.4, 0, 0.2, 1);
+}
+.btn-primary:hover, .bg-primary:hover {
+    /* Interactive Hover */
+    background-color: #3B82F6 !important;
+    border-color: #3B82F6 !important;
+    box-shadow: 0 6px 12px rgba(76, 118, 255, 0.4) !important;
+    transform: translateY(-2px);
+}
+
+.bg-success { background-color: var(--color-accent-success) !important; border-color: var(--color-accent-success) !important; }
+.bg-danger { background-color: var(--color-accent-danger) !important; border-color: var(--color-accent-danger) !important; }
+
+.btn-danger {
+    /* Danger Button */
+    background-color: var(--color-accent-danger) !important;
+    border-color: var(--color-accent-danger) !important;
+    color: var(--color-bg-deep) !important; /* Dark text for contrast */
+    font-weight: 600 !important;
+    border-radius: 8px !important;
+    padding: 0.5rem 1.2rem !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    transition: all var(--animation-speed) cubic-bezier(0.4, 0, 0.2, 1);
+}
+.btn-danger:hover {
+    background-color: #FF6E40 !important;
+    border-color: #FF6E40 !important;
+    box-shadow: 0 6px 12px rgba(249, 115, 22, 0.4) !important;
+    transform: translateY(-2px);
+}
+
+/* Form Inputs */
+.form-control, .form-select {
+    background-color: var(--color-bg-deep) !important;
+    border-color: #4B5563 !important;
+    color: var(--color-text-primary) !important;
+    border-radius: 6px !important;
+}
+.form-control:focus, .form-select:focus {
+    border-color: var(--color-accent-primary) !important;
+    box-shadow: 0 0 0 0.2rem rgba(76, 118, 255, 0.3) !important;
+}
+
+
+
+/* ========================================= */
+/* DASHBOARD SUMMARY LIST ITEMS (RESTORED STYLES) */
+/* ========================================= */
+
+.expense-details, .income-details, .transaction-details {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.expense-item, .income-item, .transaction-item {
+    background-color: rgba(0, 0, 0, 0.15) !important;
+    border-radius: 6px !important;
+    padding: 12px 15px !important;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color var(--animation-speed) ease, transform var(--animation-speed) ease;
+}
+
+.expense-item:hover, .income-item:hover, .transaction-item:hover {
+    background-color: rgba(0, 0, 0, 0.3) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.expense-item .label, .income-item .label, .transaction-item .label {
+    font-weight: 500;
+    font-size: 1rem;
+    color: var(--color-text-muted);
+}
+
+.expense-item .value { color: var(--color-accent-danger); font-weight: 700; }
+.income-item .value { color: var(--color-accent-success); font-weight: 700; }
+.transaction-item .value { color: var(--color-accent-primary); font-weight: 700; }
+
+/* Responsive adjustments for mobile view */
+@media (max-width: 768px) {
+    .expense-item, .income-item, .transaction-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+    }
+    .expense-item .value, .income-item .value, .transaction-item .value {
+        font-size: 1.1rem;
+    }
+}
+
+/* ---------------------------------------------------- */
+/* PAGINATION STYLING FIXES */
+/* ---------------------------------------------------- */
+
+.page-link {
+    background-color: var(--color-bg-surface) !important;
+    border-color: var(--color-border-soft) !important;
+    color: var(--color-text-primary) !important;
+    transition: background-color var(--animation-speed) ease;
+}
+.page-link:hover {
+    background-color: #2D3A52 !important;
+    color: var(--color-text-primary) !important;
+}
+.page-item.active .page-link {
+    background-color: var(--color-accent-primary) !important;
+    border-color: var(--color-accent-primary) !important;
+    color: #FFFFFF !important;
+}
+.page-item.disabled .page-link {
+    background-color: var(--color-bg-surface) !important;
+    color: var(--color-text-muted) !important;
+}
+/* ---------------------------------------------------- */
+/* ACTION BUTTON STYLING FIXES */
+/* ---------------------------------------------------- */
+
+/* In-table button sizing */
+.table .btn {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.85rem;
+    margin-right: 5px;
+    font-weight: 500;
+    transition: all 0.1s ease;
+}
+
+/* View Button (Outline Primary Accent) */
+.table .btn-outline-primary {
+    color: var(--color-accent-primary) !important;
+    border-color: var(--color-accent-primary) !important;
+}
+.table .btn-outline-primary:hover {
+    background-color: var(--color-accent-primary) !important;
+    color: #FFFFFF !important;
+}
+
+/* Edit Button (Outline Warning Accent) */
+.table .btn-outline-warning {
+    color: var(--color-accent-warning) !important;
+    border-color: var(--color-accent-warning) !important;
+}
+.table .btn-outline-warning:hover {
+    background-color: var(--color-accent-warning) !important;
+    color: var(--color-bg-deep) !important;
+}
+
+/* Delete Button (Outline Danger Accent) */
+.table .btn-outline-danger {
+    color: var(--color-accent-danger) !important;
+    border-color: var(--color-accent-danger) !important;
+}
+.table .btn-outline-danger:hover {
+    background-color: var(--color-accent-danger) !important;
+    color: #FFFFFF !important;
+}
+
+
+a:hover{
+    text-decoration: none;
+}
+
+/* Form Inputs */
+.form-control, .form-select {
+    background-color: var(--color-bg-deep) !important;
+    border-color: #4B5563 !important;
+    color: var(--color-text-primary) !important;
+    border-radius: 6px !important;
+}
+.form-control:focus, .form-select:focus {
+    border-color: var(--color-accent-primary) !important;
+    box-shadow: 0 0 0 0.2rem rgba(76, 118, 255, 0.3) !important;
+}
+
+.form-select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%234C76FF' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") !important;
+}
+.form-select:focus {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%2300C0A4' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") !important;
+}
+.form-control[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.8) sepia(1) saturate(5) hue-rotate(200deg) !important;
+    cursor: pointer;
+}

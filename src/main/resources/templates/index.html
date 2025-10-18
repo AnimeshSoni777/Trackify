@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head th:replace="~{layouts/master :: headelement}">
+
+</head>
+<body class="sb-nav-fixed">
+<nav th:replace="~{layouts/master :: navelement}">
+</nav>
+
+<div id="layoutSidenav">
+    <div th:replace="~{layouts/master :: sidebarelement}">
+    </div>
+    <div id="layoutSidenav_content">
+        <main>
+            <div class="container-fluid px-4">
+                <div class="d-flex align-items-center justify-content-between mt-4 mb-2">
+                    <h1 class="display-5">Dashboard Overview</h1>
+                </div>
+                <div id="realTimeDisplay" class="text-success fs-3 mb-2" style="font-weight: 500;">Jan 1, 2025 | 10:30:45 AM</div>
+                <ol class="breadcrumb mb-4">
+                    <li class="breadcrumb-item"><a href="/">Dashboard</a></li>
+                    <li class="breadcrumb-item active">Overview</li>
+                </ol>
+
+                <section class="mb-5">
+                    <h2 class="h4 mb-3 text-muted">Transactions, Incomes, and Expenses Over Time</h2>
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <canvas id="transactionChart" style="width: 100%; height: 550px;"></canvas>
+                        </div>
+                        <div class="card-footer text-muted text-center small">
+                            Monthly data of income, expenses, and transactions
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <div class="row">
+                        <div class="col-xl-4 col-md-6 mb-4">
+                            <div class="card border-danger shadow-sm h-100">
+                                <div class="card-header bg-danger text-white">
+                                    <h4 class="card-title mb-0">Total Expenses</h4>
+                                </div>
+                                <div class="card-body">
+                                    <p class="card-text lead text-muted">Expense Overview</p>
+                                    <div id="total-expenses" class="display-6 text-center">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-xl-4 col-md-6 mb-4">
+                            <div class="card border-success shadow-sm h-100">
+                                <div class="card-header bg-success text-white">
+                                    <h4 class="card-title mb-0">Total Income</h4>
+                                </div>
+                                <div class="card-body">
+                                    <p class="card-text lead text-muted">Income Overview</p>
+                                    <div id="total-incomes" class="display-6 text-center">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-xl-4 col-md-6 mb-4">
+                            <div class="card border-primary shadow-sm h-100">
+                                <div class="card-header bg-primary text-white">
+                                    <h4 class="card-title mb-0">Total Transactions</h4>
+                                </div>
+                                <div class="card-body">
+                                    <p class="card-text lead text-muted">Transactions Overview</p>
+                                    <div id="total-transactions" class="display-6 text-center">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer th:replace="~{layouts/master :: footerelement}">
+        </footer>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    // --- Define Theme Colors in JS for Chart.js (Strictly matching CSS) ---
+    const ACCENT_PRIMARY = '#4C76FF';   // Blue
+    const ACCENT_SUCCESS = '#34D399';   // Green
+    const ACCENT_DANGER = '#F97316';    // Orange (Using the more saturated one for better chart contrast)
+    const ACCENT_TEAL = '#06B6D4';      // Teal
+    const TEXT_PRIMARY = '#F0F4F8';
+    const BORDER_COLOR = '#4B5563';
+
+    // --- Real-Time Clock ---
+    function updateTime() {
+        const now = new Date();
+        const options = {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: true
+        };
+        const timeString = now.toLocaleTimeString('en-US', options).replace(',', ' |');
+        document.getElementById('realTimeDisplay').textContent = timeString;
+    }
+    updateTime();
+    setInterval(updateTime, 1000);
+    // --- End Real-Time Clock ---
+
+    $(document).ready(function() {
+
+        // --- AJAX for Summary Cards ---
+        // (Functionality remains the same, styles are inherited)
+        $.ajax({
+            url: "/total-expenses",
+            method: "GET",
+            success: function(data) {
+                $('#total-expenses').html(`
+                <div class="expense-details">
+                    <div class="expense-item"><span class="label">Monthly:</span> <span class="value">$${data.monthly.toFixed(2)}</span></div>
+                    <div class="expense-item"><span class="label">Weekly:</span> <span class="value">$${data.weekly.toFixed(2)}</span></div>
+                    <div class="expense-item"><span class="label">Yearly:</span> <span class="value">$${data.yearly.toFixed(2)}</span></div>
+                </div>
+                `);
+            },
+            error: function(error) { $('#total-expenses').html('<div class="text-danger small">Error fetching data</div>'); }
+        });
+
+        $.ajax({
+            url: "/total-incomes",
+            method: "GET",
+            success: function(data) {
+                $('#total-incomes').html(`
+                <div class="income-details">
+                    <div class="income-item">
+                        <span class="label">Monthly:</span> <span class="value">$${data.monthly.toFixed(2)}</span>
+                    </div>
+                    <div class="income-item">
+                        <span class="label">Weekly:</span> <span class="value">$${data.weekly.toFixed(2)}</span>
+                    </div>
+                    <div class="income-item">
+                        <span class="label">Yearly:</span> <span class="value">$${data.yearly.toFixed(2)}</span>
+                    </div>
+                </div>
+                `);
+            },
+            error: function(error) { $('#total-incomes').html('<div class="text-danger small">Error fetching data</div>'); }
+        });
+
+        $.ajax({
+            url: "/total-transactions",
+            method: "GET",
+            success: function(data) {
+                $('#total-transactions').html(`
+                <div class="transaction-details">
+                    <div class="transaction-item"><span class="label">Monthly:</span> <span class="value">${data.monthly}</span></div>
+                    <div class="transaction-item"><span class="label">Weekly:</span> <span class="value">${data.weekly}</span></div>
+                    <div class="transaction-item"><span class="label">Yearly:</span> <span class="value">${data.yearly}</span></div>
+                </div>
+                `);
+            },
+            error: function(error) { $('#total-transactions').html('<div class="text-danger small">Error fetching data</div>'); }
+        });
+
+        // --- Chart.js Configuration ---
+        const months = ["JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE",
+            "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"];
+        let expenses = Array(12).fill(0);
+        let incomes = Array(12).fill(0);
+        let transactions = Array(12).fill(0);
+        const ctx = document.getElementById('transactionChart').getContext('2d');
+
+        const chartData = {
+            labels: months.map(m => m.charAt(0) + m.slice(1).toLowerCase()),
+            datasets: [
+                {
+                    label: 'Total Expenses',
+                    data: expenses,
+                    borderColor: ACCENT_DANGER,
+                    backgroundColor: 'rgba(249, 115, 22, 0.2)', // Orange fill
+                    fill: false,
+                    tension: 0.3,
+                    borderWidth: 2
+                },
+                {
+                    label: 'Total Incomes',
+                    data: incomes,
+                    borderColor: ACCENT_SUCCESS,
+                    backgroundColor: 'rgba(16, 185, 129, 0.2)', // Green fill
+                    fill: false,
+                    tension: 0.3,
+                    borderWidth: 2
+                },
+                {
+                    label: 'Total Transactions',
+                    data: transactions,
+                    borderColor: ACCENT_PRIMARY,
+                    backgroundColor: 'rgba(76, 118, 255, 0.2)', // Blue fill
+                    fill: false,
+                    tension: 0.3,
+                    borderWidth: 2
+                }
+            ]
+        };
+
+        const config = {
+            type: 'line',
+            data: chartData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { labels: { color: TEXT_PRIMARY } },
+                    title: { display: false }
+                },
+                scales: {
+                    x: {
+                        grid: { color: BORDER_COLOR },
+                        ticks: { color: TEXT_PRIMARY },
+                        title: { display: true, text: 'Month', color: TEXT_PRIMARY }
+                    },
+                    y: {
+                        grid: { color: BORDER_COLOR },
+                        ticks: { color: TEXT_PRIMARY },
+                        title: { display: true, text: 'Amount/Count', color: TEXT_PRIMARY },
+                        beginAtZero: true
+                    }
+                }
+            }
+        };
+        const transactionChart = new Chart(ctx, config);
+
+        // Fetch Chart Data (updated logic to fetch data and update chart)
+        function fetchChartData(url, dataArray, updateIndex) {
+            $.ajax({
+                url: url,
+                method: "GET",
+                success: function (data) {
+                    months.forEach((month, index) => {
+                        dataArray[index] = data[month] || 0;
+                    });
+                    transactionChart.data.datasets[updateIndex].data = dataArray;
+                    transactionChart.update();
+                }
+            });
+        }
+
+        fetchChartData("/total-expenses-by-month", expenses, 0);
+        fetchChartData("/total-incomes-by-month", incomes, 1);
+        fetchChartData("/total-transactions-by-month", transactions, 2);
+
+    });
+
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+<script src="js/scripts.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/umd/simple-datatables.min.js" crossorigin="anonymous"></script>
+<script src="js/datatables-simple-demo.js"></script>
+</body>
+</html>
